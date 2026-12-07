@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>Keyfield — Password lab</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="engine.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+    <div class="bar">
+        <strong class="logo"><i>zh</i> Keyfield</strong>
+
+        <nav aria-label="Lab sections">
+            <button data-page="lab" aria-current="page">Checker</button>
+            <button data-page="tests">Test results</button>
+            <button data-page="guide">Guide</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section id="lab">
+        <div class="hero">
+            <div class="intro">
+                <small>&nbsp; SECURITY </small>
+                <h1>Password<br><em>strength lab.</em></h1>
+                <p>
+                    Try a made-up password and see exactly which rules
+                    shape its rating.
+                </p>
+            </div>
+
+            <img src="keys.webp" alt="" class="art">
+        </div>
+
+        <div class="work">
+            <div class="inputside">
+                <h2>Check a sample</h2>
+                <p class="muted">
+                    Use invented examples only. Checks run on this device.
+                </p>
+
+                <label for="sample">Sample password</label>
+
+                <div class="field">
+                    <input
+                            id="sample"
+                            type="password"
+                            maxlength="256"
+                            autocomplete="off"
+                            spellcheck="false"
+                            placeholder="Type a made-up sample"
+                    >
+                    <button id="show" aria-pressed="false">Show</button>
+                </div>
+
+                <div class="labelrow">
+                    <span>Try an example</span>
+                    <button id="clear">Clear</button>
+                </div>
+
+                <div class="chips">
+                    <button data-sample="abababababababab">Repeated pair</button>
+                    <button data-sample="mint lake violin">Three words</button>
+                    <button data-sample="MapleSail427">12 characters</button>
+                </div>
+            </div>
+
+            <div class="readout" aria-live="polite">
+                <small>RULE-BASED RATING</small>
+                <h2 id="rating">Ready to test</h2>
+
+                <div class="meter" aria-hidden="true">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                </div>
+
+                <p id="reason">
+                    Enter a sample or choose an example to see its rating.
+                </p>
+
+                <div class="diag">
+                    <span id="len">0 characters</span>
+                    <span id="pattern">Awaiting sample</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tests" hidden>
+        <small>PROJECT EVIDENCE</small>
+        <h1>Test results</h1>
+
+        <p>
+            Run the same checker against fixed examples and compare
+            its output with the expected rating.
+        </p>
+
+        <button class="primary" id="run">Run all tests</button>
+        <p id="summary" aria-live="polite"></p>
+
+        <div class="scroll">
+            <table>
+                <thead>
+                <tr>
+                    <th>Case</th>
+                    <th>Expected</th>
+                    <th>Actual</th>
+                    <th>Result</th>
+                </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="guide" hidden>
+        <small>INF 106 / I3</small>
+        <h1>Field guide</h1>
+
+        <article>
+            <h2>How the checker decides</h2>
+            <p>
+                Blank or spaces-only input is invalid. An exact match on
+                our 10-entry list, ignoring case, is weak. A block of one
+                to three characters repeated across the whole sample is
+                also weak. For other inputs, fewer than 12 characters is
+                weak, 12–14 is medium, and 15 or more is strong.
+            </p>
+
+            <h2>What can it miss?</h2>
+            <p>
+                A famous quote or a common phrase can pass these classroom
+                rules. The program cannot see reuse across accounts or tell
+                how a phrase was chosen. A strong rating only means the
+                sample passed these checks.
+            </p>
+
+            <h2>Protect an account</h2>
+            <p>
+                Use a password manager to create and save a different
+                password for every account. Turn on multi-factor
+                authentication where available. All examples on this site
+                are public teaching samples.
+            </p>
+
+            <h2>Classroom demo</h2>
+            <p>
+                Compare “Repeated pair” and “Three words.” Both contain
+                16 characters. Then load the 12-character example and add
+                three letters. Open Test results and run the suite.
+            </p>
+
+            <p>
+                <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">
+                    Read the NIST authentication guidelines
+                </a>
+            </p>
+        </article>
+    </section>
+</main>
+
+<footer>
+    <span>Keyfield Password Lab</span>
+    <span>Security and Infrastructure &nbsp;/&nbsp; I3</span>
+</footer>
+</body>
+</html>
